@@ -1,0 +1,86 @@
+components:
+  schemas:
+#   objetos de respuesta y petición de /search
+    SearchRequest:
+      type: object
+      description: Esquema de solicitud para iniciar la búsqueda de disponibilidad de hoteles, incluyendo información del hotel, fechas y edades de los huéspedes.
+      properties:
+        hotelId:
+          type: string
+          description: Identificador único y alfanumérico del hotel. Debe ser exactamente de 7 caracteres.
+          minLength: 7
+          maxLength: 7
+          example: "1234aBc"
+        checkIn:
+          type: string
+          description: Fecha de check-in en formato DD/MM/YYYY.
+          # Validación con Expresión Regular para forzar el formato DD/MM/YYYY.
+          pattern: "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/(\\d{4})$"
+          example: "29/12/2023"
+        checkOut:
+          type: string
+          description: Fecha de check-out en formato DD/MM/YYYY. Debe ser posterior a checkIn.
+          # Validación con Expresión Regular para forzar el formato DD/MM/YYYY.
+          pattern: "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/(\\d{4})$"
+          example: "31/12/2023"
+        ages:
+          type: array
+          description: Lista de edades de los huéspedes.
+          minItems: 1 # Debe haber al menos un huésped.
+          items:
+            type: integer
+            minimum: 0 # Edad mínima de 0 años.
+            maximum: 80 # Edad máxima razonable.
+          example: [ 30, 29, 1, 3 ]
+      required:
+        - hotelId
+        - checkIn
+        - checkOut
+        - ages
+
+    SearchResponse:
+      type: object
+      properties:
+        searchId:
+          type: string
+          example: "xxxxx"
+
+#   objetos de respuesta y petición de /count
+    HotelSearch:
+      type: object
+      properties:
+        hotelId:
+          type: string
+          example: "1234aBc"
+        checkIn:
+          type: string
+          example: "29/12/2023"
+        checkOut:
+          type: string
+          example: "31/12/2023"
+        ages:
+          type: array
+          items:
+            type: integer
+          example: [3, 29, 30, 1]
+
+
+    CountResponse:
+      type: object
+      properties:
+        searchId:
+          type: string
+          example: "xxxxx"
+        search:
+          $ref: '#/components/schemas/HotelSearch'
+        count:
+          type: integer
+          example: 100
+
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Solicitud inválida"

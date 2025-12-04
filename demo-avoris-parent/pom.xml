@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.4.4</version>
+	</parent>
+
+	<groupId>demo.avoris</groupId>
+	<artifactId>demo-avoris-parent</artifactId>
+	<version>develop-SNAPSHOT</version>
+	<name>demo-avoris-parent</name>
+	<packaging>pom</packaging>
+	<description>Demo Avoris Parent</description>
+
+
+	<properties>
+		<java.version>17</java.version>
+		<spring-ai.version>1.0.0-M6</spring-ai.version>
+	</properties>
+	<modules>
+		<module>demo-avoris-management</module>
+		<module>demo-avoris-common-services</module>
+		<module>demo-avoris-datamodel</module>
+	</modules>
+
+
+</project>

@@ -1,0 +1,10 @@
+components:
+  parameters:
+    SearchIdParam:
+      name: searchId
+      in: query
+      required: true
+      description: ID de búsqueda del hotel
+      schema:
+        type: string
+        example: "1234aBc"

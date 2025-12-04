@@ -1,0 +1,64 @@
+openapi: 3.0.1
+info:
+  title: Demo Avoris API
+  description: Demo Avoris API
+  version: 1.0.0
+tags:
+  - name: Demo Avoris
+    description: API para el microservicio Demo Avoris
+paths:
+  /search:
+    post:
+      tags:
+        - DemoAvoris
+      summary: Persistencia de hotel
+      operationId: searchSave
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas.yaml#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Hotel enviado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: './schemas.yaml#/components/schemas/SearchResponse'
+        '400':
+          description: Solicitud inválida
+          content:
+            application/json:
+              schema:
+                $ref: './schemas.yaml#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: './schemas.yaml#/components/schemas/ErrorResponse'
+
+  /count:
+    get:
+      tags:
+        - DemoAvoris
+      summary: Detalle de Hotel
+      operationId: detalleSearch
+      parameters:
+        - $ref: './parameters.yaml#/components/parameters/SearchIdParam'
+      responses:
+        '200':
+          description: Contador de disponibilidad de hoteles exitoso
+          content:
+            application/json:
+              schema:
+                $ref: './schemas.yaml#/components/schemas/CountResponse'
+        '400':
+          description: Solicitud inválida
+          content:
+            application/json:
+              schema:
+                $ref: './schemas.yaml#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
